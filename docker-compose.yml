@@ -1,0 +1,19 @@
+services:
+  examsim:
+    # Replace OWNER/REPO with your GitHub path (lower-case). Built by .github/workflows/docker.yml
+    image: ghcr.io/OWNER/examsim:latest
+    # build: .            # <- uncomment to build locally instead of pulling
+    container_name: examsim
+    restart: unless-stopped
+    ports:
+      - "80:3000"         # or "127.0.0.1:3000:3000" when behind a reverse proxy
+    volumes:
+      - ./data:/data      # SQLite database + uploaded images live here - back this up
+    environment:
+      - TZ=America/Los_Angeles
+      # - ADMIN_PASSWORD=change-me   # only used when the database is first created
+      # - COOKIE_SECURE=true         # set when served over HTTPS
+      # - TRUST_PROXY=true           # set when behind nginx/Caddy/Traefik
+      # - SESSION_HOURS=12
+    labels:
+      - com.centurylinklabs.watchtower.enable=true   # optional auto-update (see README)

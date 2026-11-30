@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="login-wrap">
+    <section class="login-hero" id="hero"></section>
+    <section class="login-panel">
+      <div class="theme-corner" id="themeSlot"></div>
+      <form class="card login-card" id="form" autocomplete="on">
+        <h2>Sign in</h2>
+        <div id="msg"></div>
+        <div class="field"><label for="u">Username</label><input type="text" id="u" name="username" autocomplete="username" autofocus required></div>
+        <div class="field"><label for="p">Password</label><input type="password" id="p" name="password" autocomplete="current-password" required></div>
+        <button class="primary" style="width:100%;justify-content:center" id="go" type="submit">Sign in</button>
+        <p class="small muted" id="loginMsg" style="margin-bottom:0"></p>
+      </form>
+    </section>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

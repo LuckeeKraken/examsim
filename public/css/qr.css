@@ -1,0 +1,53 @@
+/* Question widgets (exam simulator + review) */
+.qr .q-text { white-space: pre-wrap; font-size: 1.05em; margin-bottom: 14px; line-height: 1.55; }
+.qr .q-image { margin: 0 0 16px; }
+.qr .q-image img { max-width: 100%; max-height: 420px; border: 1px solid var(--border); border-radius: 4px; background: #fff; }
+.qr .q-hint { color: var(--muted); font-size: .9em; font-style: italic; margin-bottom: 10px; }
+.qr .mark { font-size: .82em; font-weight: 700; margin-left: auto; white-space: nowrap; }
+.qr .mark.ok { color: var(--success); } .qr .mark.bad { color: var(--danger); }
+
+.qr .opt { display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; cursor: pointer; background: var(--surface); font-weight: 400; font-size: 1em; }
+.qr .opt:hover { border-color: var(--accent); }
+.qr .opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+.qr .opt input { margin-top: 3px; flex: none; }
+.qr .opt .letter { font-weight: 700; flex: none; min-width: 1.6em; }
+.qr .opt .otext { white-space: pre-wrap; }
+.qr .opt.is-correct { border-color: var(--success); background: color-mix(in srgb, var(--success) 12%, var(--surface)); }
+.qr .opt.is-wrong { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--surface)); }
+
+.dd-layout { display: flex; gap: 20px; flex-wrap: wrap; }
+.dd-col { min-width: 220px; }
+.dd-col.grow { flex: 1; }
+.dd-title { font-weight: 700; font-size: .8em; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 8px; }
+.dd-pool { min-height: 60px; padding: 10px; border: 2px dashed var(--border); border-radius: 6px; display: flex; flex-direction: column; gap: 8px; background: var(--surface-2); }
+.dd-row { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(150px, 1.2fr); gap: 10px; align-items: center; margin-bottom: 8px; }
+.dd-row.review { grid-template-columns: minmax(120px, 1fr) minmax(150px, 1.2fr) auto; }
+.dd-target-label { font-weight: 600; white-space: pre-wrap; }
+.dd-slot { min-height: 42px; padding: 6px 8px; border: 2px dashed var(--border); border-radius: 6px; display: flex; align-items: center; background: var(--surface); }
+.dd-slot.filled { border-style: solid; border-color: var(--accent); }
+.dd-slot.is-correct { border-style: solid; border-color: var(--success); }
+.dd-slot.is-wrong { border-style: solid; border-color: var(--danger); }
+.chip { display: inline-block; padding: 6px 12px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 5px; cursor: grab; user-select: none; }
+.chip.picked { background: var(--accent); color: #fff; }
+
+.ord-list { list-style: none; margin: 0; padding: 0; }
+.ord-item { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 6px; background: var(--surface); cursor: grab; }
+.ord-item .grip { color: var(--muted); }
+.ord-item .otext { flex: 1; white-space: pre-wrap; }
+.ord-item.is-correct { border-color: var(--success); background: color-mix(in srgb, var(--success) 12%, var(--surface)); }
+.ord-item.is-wrong { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--surface)); }
+.ord-review { display: flex; gap: 24px; flex-wrap: wrap; } .ord-review .ord-col { flex: 1; min-width: 240px; }
+
+.hs-stage { position: relative; display: inline-block; max-width: 100%; line-height: 0; border: 1px solid var(--border); background: #fff; }
+.hs-stage img { max-width: 100%; max-height: 70vh; display: block; user-select: none; -webkit-user-drag: none; }
+.hs-stage.live { cursor: crosshair; }
+.hs-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hs-region.correct { fill: rgba(46, 160, 67, .3); stroke: #2e7d32; stroke-width: 2; }
+.hs-region.other { fill: rgba(120, 120, 120, .12); stroke: #888; stroke-width: 1; stroke-dasharray: 4 3; }
+.hs-pins { position: absolute; inset: 0; pointer-events: none; }
+.hs-pin { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 13px/26px var(--font); text-align: center; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.5); pointer-events: auto; cursor: pointer; }
+.hs-pin.ok { background: #2e7d32; } .hs-pin.bad { background: #c62828; }
+
+.hs-stage.drawing { cursor: crosshair; touch-action: none; }
+.hs-region.draft { fill: rgba(11, 107, 203, .25); stroke: #0b6bcb; stroke-width: 2; stroke-dasharray: 5 3; }
+.hs-region.sel { stroke-width: 3; }
